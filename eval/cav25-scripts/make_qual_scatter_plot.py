@@ -149,27 +149,23 @@ if __name__ == "__main__":
 
     # Layout
     layout = dict(
-        showlegend = True,
-        font_family='"Latin Modern Math", "Times New Roman", serif',
+        showlegend=True,
+        font_family='"Linux Libertine", "Libertinus Serif", "Times New Roman", serif',
+        font_size=12,
         plot_bgcolor='white',
-        margin_b = 0,
-        margin_t = 0,
-        margin_l = 0,
-        margin_r = 0,
-        width = 400,
-        height = 300
+        margin=dict(l=60, r=20, t=30, b=60),
+        xaxis=dict(automargin=True),
+        yaxis=dict(automargin=True)
     )
+    
     fig.update(layout = layout)
     legend = dict(
         orientation="h",
         yanchor="bottom",
-        y=1.02,
-        xanchor="right",
-        x=1
+        y=1.02
     )
     fig.update_layout(legend=legend)
 
     # create/show the fig
     fig.write_image(args.output+".pdf", format='pdf')
     fig.write_image(args.output+".png", format='png')
-
